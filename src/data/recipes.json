@@ -1,0 +1,818 @@
+[
+  {
+    "id": "chicken_rice_broccoli",
+    "title": "Lemon Chicken, Rice & Broccoli",
+    "source": "curated",
+    "servings": 4,
+    "ingredients": [
+      {
+        "ingredientId": "chicken_breast",
+        "amount": 800,
+        "unit": "g"
+      },
+      {
+        "ingredientId": "brown_rice",
+        "amount": 320,
+        "unit": "g"
+      },
+      {
+        "ingredientId": "broccoli",
+        "amount": 400,
+        "unit": "g"
+      },
+      {
+        "ingredientId": "olive_oil",
+        "amount": 30,
+        "unit": "ml"
+      },
+      {
+        "ingredientId": "garlic",
+        "amount": 4,
+        "unit": "pcs"
+      },
+      {
+        "ingredientId": "soy_sauce",
+        "amount": 30,
+        "unit": "ml",
+        "optional": true
+      }
+    ],
+    "steps": [
+      "Cook rice until fluffy.",
+      "Roast seasoned chicken breasts and broccoli on a sheet pan.",
+      "Toss with garlic olive oil and portion over rice."
+    ],
+    "tags": [
+      "high-protein",
+      "meal-prep",
+      "gluten-light"
+    ],
+    "estimatedTimeMin": 45,
+    "macrosPerServing": {
+      "calories": 520,
+      "protein": 46,
+      "carbs": 55,
+      "fat": 15
+    },
+    "imageUrl": "https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    "id": "quinoa_chickpea_power_bowls",
+    "title": "Quinoa Chickpea Power Bowls",
+    "source": "curated",
+    "servings": 4,
+    "ingredients": [
+      {
+        "ingredientId": "quinoa",
+        "amount": 320,
+        "unit": "g"
+      },
+      {
+        "ingredientId": "chickpeas",
+        "amount": 400,
+        "unit": "g"
+      },
+      {
+        "ingredientId": "baby_spinach",
+        "amount": 200,
+        "unit": "g"
+      },
+      {
+        "ingredientId": "bell_pepper",
+        "amount": 2,
+        "unit": "pcs"
+      },
+      {
+        "ingredientId": "olive_oil",
+        "amount": 20,
+        "unit": "ml"
+      },
+      {
+        "ingredientId": "salsa",
+        "amount": 100,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Cook quinoa and fluff.",
+      "Roast chickpeas and peppers until crisp.",
+      "Layer bowls with spinach, quinoa, toppings, and salsa."
+    ],
+    "tags": [
+      "vegetarian",
+      "fiber",
+      "gluten-free"
+    ],
+    "estimatedTimeMin": 35,
+    "macrosPerServing": {
+      "calories": 470,
+      "protein": 20,
+      "carbs": 62,
+      "fat": 15
+    },
+    "imageUrl": "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    "id": "tuna_pepper_boxes",
+    "title": "Tuna Stuffed Peppers",
+    "source": "curated",
+    "servings": 3,
+    "ingredients": [
+      {
+        "ingredientId": "canned_tuna",
+        "amount": 360,
+        "unit": "g"
+      },
+      {
+        "ingredientId": "bell_pepper",
+        "amount": 3,
+        "unit": "pcs"
+      },
+      {
+        "ingredientId": "greek_yogurt",
+        "amount": 150,
+        "unit": "g"
+      },
+      {
+        "ingredientId": "baby_spinach",
+        "amount": 60,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Mix tuna with yogurt and chopped spinach.",
+      "Stuff halved peppers and chill.",
+      "Serve with extra greens."
+    ],
+    "tags": [
+      "no-cook",
+      "high-protein"
+    ],
+    "estimatedTimeMin": 15,
+    "macrosPerServing": {
+      "calories": 310,
+      "protein": 38,
+      "carbs": 12,
+      "fat": 10
+    },
+    "imageUrl": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    "id": "beef_sweet_potato_hash",
+    "title": "Beef & Sweet Potato Hash",
+    "source": "curated",
+    "servings": 4,
+    "ingredients": [
+      {
+        "ingredientId": "ground_beef_90",
+        "amount": 600,
+        "unit": "g"
+      },
+      {
+        "ingredientId": "sweet_potato",
+        "amount": 3,
+        "unit": "pcs"
+      },
+      {
+        "ingredientId": "yellow_onion",
+        "amount": 1,
+        "unit": "pcs"
+      },
+      {
+        "ingredientId": "olive_oil",
+        "amount": 20,
+        "unit": "ml"
+      },
+      {
+        "ingredientId": "garlic",
+        "amount": 3,
+        "unit": "pcs"
+      }
+    ],
+    "steps": [
+      "Brown beef with onion and garlic.",
+      "Roast sweet potatoes and fold in.",
+      "Portion into containers."
+    ],
+    "tags": [
+      "savory",
+      "freezer-friendly"
+    ],
+    "estimatedTimeMin": 40,
+    "macrosPerServing": {
+      "calories": 560,
+      "protein": 38,
+      "carbs": 48,
+      "fat": 24
+    },
+    "imageUrl": "https://images.unsplash.com/photo-1460306855393-0410f61241c7?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    "id": "egg_spinach_frittata",
+    "title": "Spinach & Feta Frittata",
+    "source": "curated",
+    "servings": 6,
+    "ingredients": [
+      {
+        "ingredientId": "eggs",
+        "amount": 12,
+        "unit": "pcs"
+      },
+      {
+        "ingredientId": "baby_spinach",
+        "amount": 200,
+        "unit": "g"
+      },
+      {
+        "ingredientId": "yellow_onion",
+        "amount": 1,
+        "unit": "pcs"
+      },
+      {
+        "ingredientId": "cheddar_cheese",
+        "amount": 120,
+        "unit": "g"
+      },
+      {
+        "ingredientId": "olive_oil",
+        "amount": 10,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Sauté onion and spinach.",
+      "Pour whisked eggs over veggies and top with cheese.",
+      "Bake until set and slice for the week."
+    ],
+    "tags": [
+      "breakfast",
+      "vegetarian"
+    ],
+    "estimatedTimeMin": 30,
+    "macrosPerServing": {
+      "calories": 220,
+      "protein": 17,
+      "carbs": 4,
+      "fat": 15
+    },
+    "imageUrl": "https://images.unsplash.com/photo-1506084868230-bb9d95c24759?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    "id": "overnight_pb_oats",
+    "title": "Peanut Butter Overnight Oats",
+    "source": "curated",
+    "servings": 4,
+    "ingredients": [
+      {
+        "ingredientId": "rolled_oats",
+        "amount": 240,
+        "unit": "g"
+      },
+      {
+        "ingredientId": "peanut_butter",
+        "amount": 120,
+        "unit": "g"
+      },
+      {
+        "ingredientId": "skim_milk",
+        "amount": 600,
+        "unit": "ml"
+      },
+      {
+        "ingredientId": "banana",
+        "amount": 2,
+        "unit": "pcs",
+        "optional": true
+      },
+      {
+        "ingredientId": "whey_protein",
+        "amount": 120,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Combine all ingredients in jars.",
+      "Rest overnight.",
+      "Stir and top with sliced banana."
+    ],
+    "tags": [
+      "breakfast",
+      "make-ahead"
+    ],
+    "estimatedTimeMin": 10,
+    "macrosPerServing": {
+      "calories": 510,
+      "protein": 33,
+      "carbs": 53,
+      "fat": 18
+    },
+    "imageUrl": "https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    "id": "black_bean_taco_boxes",
+    "title": "Black Bean Taco Boxes",
+    "source": "curated",
+    "servings": 4,
+    "ingredients": [
+      {
+        "ingredientId": "black_beans",
+        "amount": 480,
+        "unit": "g"
+      },
+      {
+        "ingredientId": "corn_tortilla",
+        "amount": 8,
+        "unit": "pcs"
+      },
+      {
+        "ingredientId": "salsa",
+        "amount": 160,
+        "unit": "ml"
+      },
+      {
+        "ingredientId": "baby_spinach",
+        "amount": 120,
+        "unit": "g"
+      },
+      {
+        "ingredientId": "cheddar_cheese",
+        "amount": 60,
+        "unit": "g",
+        "optional": true
+      }
+    ],
+    "steps": [
+      "Warm beans with salsa.",
+      "Crisp tortillas and fill with beans and greens.",
+      "Pack cheese on the side."
+    ],
+    "tags": [
+      "vegetarian",
+      "15-min"
+    ],
+    "estimatedTimeMin": 20,
+    "macrosPerServing": {
+      "calories": 430,
+      "protein": 21,
+      "carbs": 58,
+      "fat": 12
+    },
+    "imageUrl": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    "id": "pasta_spinach_chicken",
+    "title": "Creamy Chicken & Spinach Pasta",
+    "source": "curated",
+    "servings": 5,
+    "ingredients": [
+      {
+        "ingredientId": "whole_wheat_pasta",
+        "amount": 400,
+        "unit": "g"
+      },
+      {
+        "ingredientId": "chicken_breast",
+        "amount": 700,
+        "unit": "g"
+      },
+      {
+        "ingredientId": "baby_spinach",
+        "amount": 200,
+        "unit": "g"
+      },
+      {
+        "ingredientId": "skim_milk",
+        "amount": 300,
+        "unit": "ml"
+      },
+      {
+        "ingredientId": "olive_oil",
+        "amount": 20,
+        "unit": "ml"
+      },
+      {
+        "ingredientId": "garlic",
+        "amount": 3,
+        "unit": "pcs"
+      }
+    ],
+    "steps": [
+      "Cook pasta until al dente.",
+      "Sear chicken and simmer with milk and garlic.",
+      "Fold in spinach and pasta to coat."
+    ],
+    "tags": [
+      "comfort",
+      "high-protein"
+    ],
+    "estimatedTimeMin": 35,
+    "macrosPerServing": {
+      "calories": 560,
+      "protein": 43,
+      "carbs": 60,
+      "fat": 16
+    },
+    "imageUrl": "https://images.unsplash.com/photo-1525755662778-989d0524087e?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    "id": "sheet_pan_fajitas",
+    "title": "Sheet-Pan Chicken Fajitas",
+    "source": "curated",
+    "servings": 4,
+    "ingredients": [
+      {
+        "ingredientId": "chicken_breast",
+        "amount": 700,
+        "unit": "g"
+      },
+      {
+        "ingredientId": "bell_pepper",
+        "amount": 3,
+        "unit": "pcs"
+      },
+      {
+        "ingredientId": "yellow_onion",
+        "amount": 1,
+        "unit": "pcs"
+      },
+      {
+        "ingredientId": "olive_oil",
+        "amount": 20,
+        "unit": "ml"
+      },
+      {
+        "ingredientId": "corn_tortilla",
+        "amount": 8,
+        "unit": "pcs"
+      }
+    ],
+    "steps": [
+      "Toss sliced chicken and veggies with oil and spices.",
+      "Roast on high heat until charred.",
+      "Pack with tortillas and salsa."
+    ],
+    "tags": [
+      "sheet-pan",
+      "meal-prep"
+    ],
+    "estimatedTimeMin": 30,
+    "macrosPerServing": {
+      "calories": 480,
+      "protein": 42,
+      "carbs": 44,
+      "fat": 15
+    },
+    "imageUrl": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    "id": "yogurt_chicken_salad",
+    "title": "Greek Yogurt Chicken Salad",
+    "source": "curated",
+    "servings": 4,
+    "ingredients": [
+      {
+        "ingredientId": "chicken_breast",
+        "amount": 600,
+        "unit": "g"
+      },
+      {
+        "ingredientId": "greek_yogurt",
+        "amount": 200,
+        "unit": "g"
+      },
+      {
+        "ingredientId": "celery",
+        "amount": 2,
+        "unit": "pcs",
+        "optional": true
+      },
+      {
+        "ingredientId": "baby_spinach",
+        "amount": 100,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Poach chicken and shred.",
+      "Fold with yogurt and crunchy veggies.",
+      "Serve over spinach or in wraps."
+    ],
+    "tags": [
+      "cold",
+      "protein"
+    ],
+    "estimatedTimeMin": 25,
+    "macrosPerServing": {
+      "calories": 320,
+      "protein": 38,
+      "carbs": 7,
+      "fat": 14
+    },
+    "imageUrl": "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    "id": "banana_protein_smoothie",
+    "title": "Banana Protein Smoothie Packs",
+    "source": "curated",
+    "servings": 3,
+    "ingredients": [
+      {
+        "ingredientId": "banana",
+        "amount": 3,
+        "unit": "pcs"
+      },
+      {
+        "ingredientId": "greek_yogurt",
+        "amount": 300,
+        "unit": "g"
+      },
+      {
+        "ingredientId": "whey_protein",
+        "amount": 90,
+        "unit": "g"
+      },
+      {
+        "ingredientId": "peanut_butter",
+        "amount": 90,
+        "unit": "g"
+      },
+      {
+        "ingredientId": "skim_milk",
+        "amount": 450,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Blend all ingredients.",
+      "Portion into jars.",
+      "Shake and drink when ready."
+    ],
+    "tags": [
+      "drink",
+      "breakfast"
+    ],
+    "estimatedTimeMin": 10,
+    "macrosPerServing": {
+      "calories": 540,
+      "protein": 37,
+      "carbs": 52,
+      "fat": 20
+    },
+    "imageUrl": "https://images.unsplash.com/photo-1502741338009-cac2772e18bc?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    "id": "veggie_fried_rice",
+    "title": "Veggie Egg Fried Rice",
+    "source": "curated",
+    "servings": 5,
+    "ingredients": [
+      {
+        "ingredientId": "brown_rice",
+        "amount": 400,
+        "unit": "g"
+      },
+      {
+        "ingredientId": "eggs",
+        "amount": 6,
+        "unit": "pcs"
+      },
+      {
+        "ingredientId": "baby_spinach",
+        "amount": 150,
+        "unit": "g"
+      },
+      {
+        "ingredientId": "mushrooms",
+        "amount": 200,
+        "unit": "g"
+      },
+      {
+        "ingredientId": "soy_sauce",
+        "amount": 40,
+        "unit": "ml"
+      },
+      {
+        "ingredientId": "olive_oil",
+        "amount": 20,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Cook rice and chill.",
+      "Scramble eggs and sauté veggies.",
+      "Stir-fry everything with soy sauce."
+    ],
+    "tags": [
+      "one-pan",
+      "vegetarian"
+    ],
+    "estimatedTimeMin": 30,
+    "macrosPerServing": {
+      "calories": 420,
+      "protein": 17,
+      "carbs": 58,
+      "fat": 13
+    },
+    "imageUrl": "https://images.unsplash.com/photo-1505253216365-4f7c7713d8b4?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    "id": "protein_snack_boxes",
+    "title": "Protein Snack Boxes",
+    "source": "curated",
+    "servings": 4,
+    "ingredients": [
+      {
+        "ingredientId": "eggs",
+        "amount": 8,
+        "unit": "pcs"
+      },
+      {
+        "ingredientId": "greek_yogurt",
+        "amount": 200,
+        "unit": "g"
+      },
+      {
+        "ingredientId": "peanut_butter",
+        "amount": 80,
+        "unit": "g"
+      },
+      {
+        "ingredientId": "banana",
+        "amount": 2,
+        "unit": "pcs"
+      }
+    ],
+    "steps": [
+      "Hard-boil eggs.",
+      "Pack yogurt cups with peanut butter swirl.",
+      "Slice bananas and portion everything."
+    ],
+    "tags": [
+      "snack",
+      "grab-and-go"
+    ],
+    "estimatedTimeMin": 20,
+    "macrosPerServing": {
+      "calories": 310,
+      "protein": 20,
+      "carbs": 22,
+      "fat": 16
+    },
+    "imageUrl": "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    "id": "lentil_chili_bowls",
+    "title": "Smoky Lentil Chili",
+    "source": "curated",
+    "servings": 6,
+    "ingredients": [
+      {
+        "ingredientId": "black_beans",
+        "amount": 300,
+        "unit": "g"
+      },
+      {
+        "ingredientId": "chickpeas",
+        "amount": 300,
+        "unit": "g"
+      },
+      {
+        "ingredientId": "roma_tomato",
+        "amount": 4,
+        "unit": "pcs"
+      },
+      {
+        "ingredientId": "yellow_onion",
+        "amount": 1,
+        "unit": "pcs"
+      },
+      {
+        "ingredientId": "olive_oil",
+        "amount": 15,
+        "unit": "ml"
+      },
+      {
+        "ingredientId": "garlic",
+        "amount": 4,
+        "unit": "pcs"
+      }
+    ],
+    "steps": [
+      "Sauté aromatics and tomatoes.",
+      "Add beans, water, and simmer.",
+      "Portion into freezer-safe jars."
+    ],
+    "tags": [
+      "vegan",
+      "freezer-friendly"
+    ],
+    "estimatedTimeMin": 50,
+    "macrosPerServing": {
+      "calories": 360,
+      "protein": 19,
+      "carbs": 56,
+      "fat": 8
+    },
+    "imageUrl": "https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    "id": "chickpea_salad_wraps",
+    "title": "Chickpea Salad Wraps",
+    "source": "curated",
+    "servings": 4,
+    "ingredients": [
+      {
+        "ingredientId": "chickpeas",
+        "amount": 400,
+        "unit": "g"
+      },
+      {
+        "ingredientId": "greek_yogurt",
+        "amount": 180,
+        "unit": "g"
+      },
+      {
+        "ingredientId": "baby_spinach",
+        "amount": 80,
+        "unit": "g"
+      },
+      {
+        "ingredientId": "corn_tortilla",
+        "amount": 4,
+        "unit": "pcs"
+      },
+      {
+        "ingredientId": "garlic",
+        "amount": 2,
+        "unit": "pcs"
+      }
+    ],
+    "steps": [
+      "Mash chickpeas with yogurt and garlic.",
+      "Spread on tortillas and add spinach.",
+      "Roll into wraps and chill."
+    ],
+    "tags": [
+      "vegetarian",
+      "portable"
+    ],
+    "estimatedTimeMin": 15,
+    "macrosPerServing": {
+      "calories": 390,
+      "protein": 18,
+      "carbs": 55,
+      "fat": 10
+    },
+    "imageUrl": "https://images.unsplash.com/photo-1482801729970-5fea4eefaae0?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    "id": "loaded_potato_eggs",
+    "title": "Loaded Potato Egg Bake",
+    "source": "curated",
+    "servings": 6,
+    "ingredients": [
+      {
+        "ingredientId": "russet_potato",
+        "amount": 4,
+        "unit": "pcs"
+      },
+      {
+        "ingredientId": "eggs",
+        "amount": 10,
+        "unit": "pcs"
+      },
+      {
+        "ingredientId": "cheddar_cheese",
+        "amount": 150,
+        "unit": "g"
+      },
+      {
+        "ingredientId": "olive_oil",
+        "amount": 15,
+        "unit": "ml"
+      },
+      {
+        "ingredientId": "baby_spinach",
+        "amount": 120,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Roast diced potatoes until crisp.",
+      "Pour eggs and spinach over potatoes.",
+      "Top with cheese and bake until golden."
+    ],
+    "tags": [
+      "brunch",
+      "make-ahead"
+    ],
+    "estimatedTimeMin": 45,
+    "macrosPerServing": {
+      "calories": 380,
+      "protein": 20,
+      "carbs": 32,
+      "fat": 20
+    },
+    "imageUrl": "https://images.unsplash.com/photo-1506084868230-bb9d95c24759?auto=format&fit=crop&w=900&q=80"
+  }
+]

@@ -1,36 +1,27 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PrepWise
 
-## Getting Started
+PrepWise is a pantry-aware meal prep assistant built with the Next.js App Router, TypeScript, Tailwind CSS, and a lightweight component kit. It combines curated seed recipes with your own saved ideas to surface meals you can cook now, near-miss unlocks, and the most impactful ingredients to buy next—all wrapped in a premium dark theme inspired by modern culinary dashboards.
 
-First, run the development server:
+## Tech stack
+- Next.js 16 (App Router) + React 19
+- TypeScript with strict mode
+- Tailwind CSS 4
+- Zustand for local state + localStorage persistence
 
+## Getting started
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
+Visit `http://localhost:3000` to use the dashboard. Lint the project with `npm run lint`.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## How to use
+- **Dashboard (`/`)** shows pantry count, cook-now and unlockable recipes, and the “Best ingredients to buy” list. Adjust the missing-ingredient slider to change unlock tolerance. Recipe cards list tags, time, macros, and link to detail pages.
+- **Pantry (`/pantry`)** captures real product names while mapping each item to a canonical ingredient. Auto-suggestions guess the mapping, you can create new canonical ingredients if nothing matches, and the database-style table highlights unresolved items with remap controls. Quantity/unit edits remain inline and everything persists locally.
+- **Recipes (`/recipes`)** offers tabs for Cook Now, Unlockable, and All recipes, plus min protein, max time, tag filters, and sorting. A recipe builder card lets you craft and save your own dishes (including hero images) alongside the curated catalog.
+- **Recipe detail (`/recipes/[id]`)** displays ingredient checklists with missing highlights, steps, macros per serving + total batch, and a servings scaler (2–12 servings) that updates ingredient amounts + batch macros.
+- **Seed data** lives in `src/data/ingredients.json` (25+ common pantry items with macros) and `src/data/recipes.json` (curated meal-prep recipes you can extend).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Next steps
+1. **Authentication + database**: Add Supabase or a hosted Postgres database to persist pantry + preferences per user. Migrate the Zustand store to read/write via API routes while keeping local caching for optimistic updates.
+2. **AI integration**: Introduce a server action that calls an LLM or recipe-generation API (e.g., OpenAI Responses). Send pantry contents + macro targets, persist the best ideas, and merge them alongside curated/user recipes using the existing matching pipeline.

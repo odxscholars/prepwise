@@ -1,0 +1,314 @@
+[
+  {
+    "id": "chicken_breast",
+    "name": "Chicken Breast",
+    "aliases": ["chicken", "chicken breasts"],
+    "category": "protein",
+    "defaultUnit": "g",
+    "macrosPer100g": {"calories": 165, "protein": 31, "carbs": 0, "fat": 4}
+  },
+  {
+    "id": "eggs",
+    "name": "Eggs",
+    "aliases": ["egg"],
+    "category": "protein",
+    "defaultUnit": "pcs",
+    "macrosPer100g": {"calories": 143, "protein": 13, "carbs": 1, "fat": 10}
+  },
+  {
+    "id": "greek_yogurt",
+    "name": "Greek Yogurt",
+    "aliases": ["yogurt"],
+    "category": "dairy",
+    "defaultUnit": "g",
+    "macrosPer100g": {"calories": 59, "protein": 10, "carbs": 3.6, "fat": 0.4}
+  },
+  {
+    "id": "rolled_oats",
+    "name": "Rolled Oats",
+    "aliases": ["oats"],
+    "category": "carb",
+    "defaultUnit": "g",
+    "macrosPer100g": {"calories": 379, "protein": 13, "carbs": 67, "fat": 7}
+  },
+  {
+    "id": "brown_rice",
+    "name": "Brown Rice",
+    "aliases": ["rice"],
+    "category": "carb",
+    "defaultUnit": "g",
+    "macrosPer100g": {"calories": 111, "protein": 2.6, "carbs": 23, "fat": 0.9}
+  },
+  {
+    "id": "quinoa",
+    "name": "Quinoa",
+    "aliases": [],
+    "category": "carb",
+    "defaultUnit": "g",
+    "macrosPer100g": {"calories": 120, "protein": 4.4, "carbs": 21.3, "fat": 1.9}
+  },
+  {
+    "id": "whole_wheat_pasta",
+    "name": "Whole Wheat Pasta",
+    "aliases": ["pasta"],
+    "category": "carb",
+    "defaultUnit": "g",
+    "macrosPer100g": {"calories": 348, "protein": 15, "carbs": 72, "fat": 2}
+  },
+  {
+    "id": "canned_tuna",
+    "name": "Canned Tuna",
+    "aliases": ["tuna"],
+    "category": "protein",
+    "defaultUnit": "g",
+    "macrosPer100g": {"calories": 132, "protein": 29, "carbs": 0, "fat": 1}
+  },
+  {
+    "id": "olive_oil",
+    "name": "Olive Oil",
+    "aliases": [],
+    "category": "fat",
+    "defaultUnit": "ml",
+    "macrosPer100g": {"calories": 884, "protein": 0, "carbs": 0, "fat": 100}
+  },
+  {
+    "id": "garlic",
+    "name": "Garlic",
+    "aliases": ["garlic clove"],
+    "category": "produce",
+    "defaultUnit": "pcs",
+    "macrosPer100g": {"calories": 149, "protein": 6.4, "carbs": 33, "fat": 0.5}
+  },
+  {
+    "id": "yellow_onion",
+    "name": "Yellow Onion",
+    "aliases": ["onion"],
+    "category": "produce",
+    "defaultUnit": "pcs",
+    "macrosPer100g": {"calories": 40, "protein": 1.1, "carbs": 9.3, "fat": 0.1}
+  },
+  {
+    "id": "celery",
+    "name": "Celery",
+    "aliases": [],
+    "category": "produce",
+    "defaultUnit": "pcs",
+    "macrosPer100g": {"calories": 16, "protein": 0.7, "carbs": 3, "fat": 0.2}
+  },
+  {
+    "id": "roma_tomato",
+    "name": "Roma Tomato",
+    "aliases": ["tomato"],
+    "category": "produce",
+    "defaultUnit": "pcs",
+    "macrosPer100g": {"calories": 18, "protein": 0.9, "carbs": 3.9, "fat": 0.2}
+  },
+  {
+    "id": "baby_spinach",
+    "name": "Baby Spinach",
+    "aliases": ["spinach"],
+    "category": "produce",
+    "defaultUnit": "g",
+    "macrosPer100g": {"calories": 23, "protein": 2.9, "carbs": 3.6, "fat": 0.4}
+  },
+  {
+    "id": "broccoli",
+    "name": "Broccoli",
+    "aliases": [],
+    "category": "produce",
+    "defaultUnit": "g",
+    "macrosPer100g": {"calories": 34, "protein": 2.8, "carbs": 7, "fat": 0.4}
+  },
+  {
+    "id": "bell_pepper",
+    "name": "Bell Pepper",
+    "aliases": ["pepper"],
+    "category": "produce",
+    "defaultUnit": "pcs",
+    "macrosPer100g": {"calories": 31, "protein": 1, "carbs": 6, "fat": 0.3}
+  },
+  {
+    "id": "soy_sauce",
+    "name": "Soy Sauce",
+    "aliases": [],
+    "category": "condiment",
+    "defaultUnit": "ml",
+    "macrosPer100g": {"calories": 53, "protein": 8, "carbs": 4.9, "fat": 0.6}
+  },
+  {
+    "id": "skim_milk",
+    "name": "Skim Milk",
+    "aliases": ["milk"],
+    "category": "dairy",
+    "defaultUnit": "ml",
+    "macrosPer100g": {"calories": 34, "protein": 3.4, "carbs": 5, "fat": 0.1}
+  },
+  {
+    "id": "unsalted_butter",
+    "name": "Unsalted Butter",
+    "aliases": ["butter"],
+    "category": "fat",
+    "defaultUnit": "g",
+    "macrosPer100g": {"calories": 717, "protein": 0.9, "carbs": 0.1, "fat": 81}
+  },
+  {
+    "id": "cheddar_cheese",
+    "name": "Cheddar Cheese",
+    "aliases": ["cheese"],
+    "category": "dairy",
+    "defaultUnit": "g",
+    "macrosPer100g": {"calories": 403, "protein": 25, "carbs": 1.3, "fat": 33}
+  },
+  {
+    "id": "black_beans",
+    "name": "Black Beans",
+    "aliases": [],
+    "category": "legume",
+    "defaultUnit": "g",
+    "macrosPer100g": {"calories": 339, "protein": 21, "carbs": 63, "fat": 0.9}
+  },
+  {
+    "id": "chickpeas",
+    "name": "Chickpeas",
+    "aliases": ["garbanzo"],
+    "category": "legume",
+    "defaultUnit": "g",
+    "macrosPer100g": {"calories": 364, "protein": 19, "carbs": 61, "fat": 6}
+  },
+  {
+    "id": "corn_tortilla",
+    "name": "Corn Tortilla",
+    "aliases": ["tortilla"],
+    "category": "carb",
+    "defaultUnit": "pcs",
+    "macrosPer100g": {"calories": 218, "protein": 5.7, "carbs": 45, "fat": 2.9}
+  },
+  {
+    "id": "ground_beef_90",
+    "name": "Ground Beef 90%",
+    "aliases": ["ground beef"],
+    "category": "protein",
+    "defaultUnit": "g",
+    "macrosPer100g": {"calories": 176, "protein": 26, "carbs": 0, "fat": 8}
+  },
+  {
+    "id": "russet_potato",
+    "name": "Russet Potato",
+    "aliases": ["potato"],
+    "category": "carb",
+    "defaultUnit": "pcs",
+    "macrosPer100g": {"calories": 79, "protein": 2, "carbs": 18, "fat": 0.1}
+  },
+  {
+    "id": "banana",
+    "name": "Banana",
+    "aliases": [],
+    "category": "fruit",
+    "defaultUnit": "pcs",
+    "macrosPer100g": {"calories": 89, "protein": 1.1, "carbs": 23, "fat": 0.3}
+  },
+  {
+    "id": "peanut_butter",
+    "name": "Peanut Butter",
+    "aliases": [],
+    "category": "fat",
+    "defaultUnit": "g",
+    "macrosPer100g": {"calories": 588, "protein": 25, "carbs": 20, "fat": 50}
+  },
+  {
+    "id": "whey_protein",
+    "name": "Whey Protein",
+    "aliases": ["protein powder"],
+    "category": "protein",
+    "defaultUnit": "g",
+    "macrosPer100g": {"calories": 412, "protein": 80, "carbs": 8, "fat": 7}
+  },
+  {
+    "id": "sweet_potato",
+    "name": "Sweet Potato",
+    "aliases": [],
+    "category": "carb",
+    "defaultUnit": "pcs",
+    "macrosPer100g": {"calories": 86, "protein": 1.6, "carbs": 20, "fat": 0.1}
+  },
+  {
+    "id": "mushrooms",
+    "name": "Mushrooms",
+    "aliases": [],
+    "category": "produce",
+    "defaultUnit": "g",
+    "macrosPer100g": {"calories": 22, "protein": 3.1, "carbs": 3.3, "fat": 0.3}
+  },
+  {
+    "id": "salsa",
+    "name": "Salsa",
+    "aliases": [],
+    "category": "condiment",
+    "defaultUnit": "ml",
+    "macrosPer100g": {"calories": 36, "protein": 1.5, "carbs": 7, "fat": 0.5}
+  },
+  {
+    "id": "ground_beef_round",
+    "name": "Ground Beef (Round)",
+    "aliases": ["lean ground beef"],
+    "category": "protein",
+    "defaultUnit": "g",
+    "macrosPer100g": {"calories": 217, "protein": 26, "carbs": 0, "fat": 12}
+  },
+  {
+    "id": "bacon",
+    "name": "Bacon",
+    "aliases": ["pork bacon"],
+    "category": "protein",
+    "defaultUnit": "g",
+    "macrosPer100g": {"calories": 541, "protein": 37, "carbs": 1.4, "fat": 42}
+  },
+  {
+    "id": "cream_cheese",
+    "name": "Cream Cheese",
+    "aliases": ["soft cheese"],
+    "category": "dairy",
+    "defaultUnit": "g",
+    "macrosPer100g": {"calories": 342, "protein": 6.2, "carbs": 5.5, "fat": 34}
+  },
+  {
+    "id": "wheat_tortilla",
+    "name": "Wheat Tortilla",
+    "aliases": ["whole wheat tortilla"],
+    "category": "carb",
+    "defaultUnit": "pcs",
+    "macrosPer100g": {"calories": 310, "protein": 9, "carbs": 52, "fat": 8}
+  },
+  {
+    "id": "potato_wedges",
+    "name": "Potato Wedges",
+    "aliases": ["seasoned wedges"],
+    "category": "carb",
+    "defaultUnit": "g",
+    "macrosPer100g": {"calories": 140, "protein": 2.5, "carbs": 22, "fat": 4}
+  },
+  {
+    "id": "rule1_protein",
+    "name": "Rule 1 Protein (24g)",
+    "aliases": ["rule 1 whey"],
+    "category": "protein",
+    "defaultUnit": "g",
+    "macrosPer100g": {"calories": 400, "protein": 80, "carbs": 10, "fat": 6}
+  },
+  {
+    "id": "white_rice",
+    "name": "White Rice",
+    "aliases": ["jasmine rice", "basmati rice"],
+    "category": "carb",
+    "defaultUnit": "g",
+    "macrosPer100g": {"calories": 130, "protein": 2.4, "carbs": 28, "fat": 0.3}
+  },
+  {
+    "id": "unknown",
+    "name": "Unmapped Ingredient",
+    "aliases": [],
+    "category": "other",
+    "defaultUnit": "g",
+    "macrosPer100g": {"calories": 0, "protein": 0, "carbs": 0, "fat": 0}
+  }
+]
