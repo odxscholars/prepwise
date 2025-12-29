@@ -5,6 +5,47 @@ export type MacroBreakdown = {
   fat: number;
 };
 
+export type Unit =
+  | "g"
+  | "kg"
+  | "mg"
+  | "oz"
+  | "lb"
+  | "ml"
+  | "l"
+  | "fl_oz"
+  | "cup"
+  | "tbsp"
+  | "tsp"
+  | "pcs"
+  | "clove"
+  | "bulb"
+  | "slice"
+  | "can"
+  | "bottle"
+  | "packet"
+  | "pinch"
+  | "dash";
+
+export type UnitDimension = "mass" | "volume" | "count";
+
+export type ConversionPrecision = "exact" | "approximate";
+
+export type UnitConversion = {
+  unit: Unit;
+  toBase: number;
+  precision: ConversionPrecision;
+  note?: string;
+};
+
+export type IngredientMeasurement = {
+  dimension: UnitDimension;
+  baseUnit: Unit;
+  conversions?: UnitConversion[];
+};
+
+export type PantryStatus = "ok" | "low" | "unknown";
+
 export type Ingredient = {
   id: string;
   name: string;
@@ -19,8 +60,9 @@ export type Ingredient = {
     | "fruit"
     | "legume"
     | "other";
-  defaultUnit: "g" | "ml" | "pcs";
+  defaultUnit: Unit;
   macrosPer100g: MacroBreakdown;
+  measurement?: IngredientMeasurement;
 };
 
 export type PantryItem = {
@@ -28,14 +70,18 @@ export type PantryItem = {
   displayName: string;
   canonicalIngredientId: string;
   quantity: number;
-  unit: "g" | "ml" | "pcs";
+  unit: Unit;
   updatedAt: string;
+  lowThreshold?: {
+    quantity: number;
+    unit: Unit;
+  };
 };
 
 export type RecipeIngredient = {
   ingredientId: string;
   amount: number;
-  unit: "g" | "ml" | "pcs";
+  unit: Unit;
   optional?: boolean;
 };
 
@@ -54,12 +100,23 @@ export type Recipe = {
   imageUrl?: string;
 };
 
-export type MissingIngredient = {
+export type AvailabilityStatus = "enough" | "short" | "unknown";
+
+export type IngredientAvailability = {
   ingredientId: string;
   requiredAmount: number;
-  unit: "g" | "ml" | "pcs";
+  unit: Unit;
+  status: AvailabilityStatus;
+  availableAmount?: number;
+  shortBy?: number;
+  approximate?: boolean;
+  note?: string;
+  required: boolean;
+  hasInventory?: boolean;
 };
 
 export type RankedRecipe = Recipe & {
-  missingIngredients: MissingIngredient[];
+  availability: IngredientAvailability[];
+  shortCount: number;
+  unknownCount: number;
 };

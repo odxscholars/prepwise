@@ -19,10 +19,7 @@ export default async function RecipesPage({ searchParams }: RecipesPageProps) {
         </p>
       </div>
       <CustomRecipeForm ingredientCatalog={ingredientCatalog} />
-      <RecipesView
-        curatedRecipes={curatedRecipes}
-        initialTab={initialTab}
-      />
+      <RecipesView curatedRecipes={curatedRecipes} initialTab={initialTab} />
     </div>
   );
 }

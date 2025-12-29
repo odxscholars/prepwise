@@ -1,8 +1,12 @@
 import { PantryItem, Recipe } from '@/types';
-import { ingredientCatalog } from '@/data';
+import { ingredientCatalog, ingredientMap } from '@/data';
 import { normalizePantryItem } from '@/store/pantry-utils';
 import { suggestCanonicalIngredientId } from '@/lib/canonical';
-import { getMissingIngredients } from '@/lib/matching';
+import {
+  buildIngredientLookup,
+  computePantryTotals,
+  evaluateRecipeAvailability,
+} from '@/lib/quantities';
 
 const now = () => new Date().toISOString();
 
@@ -81,14 +85,13 @@ export const runCanonicalDebugTests = (): DebugTestResult[] => {
     macrosPerServing: { calories: 0, protein: 0, carbs: 0, fat: 0 },
   };
 
-  const matchingMissing = getMissingIngredients(recipe, pantrySample);
+  const lookup = buildIngredientLookup(ingredientMap, []);
+  const totals = computePantryTotals(pantrySample, lookup, {});
+  const availability = evaluateRecipeAvailability(recipe, totals, lookup, {});
   const matchingResult: DebugTestResult = {
     name: 'Matching uses canonical IDs',
-    passed: matchingMissing.length === 0,
-    details:
-      matchingMissing.length === 0
-        ? 'no missing ingredients'
-        : JSON.stringify(matchingMissing),
+    passed: availability.every((entry) => entry.status === 'enough'),
+    details: JSON.stringify(availability, null, 2),
   };
 
   return [...fuzzyResults, migrationResult, matchingResult];

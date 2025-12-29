@@ -7,6 +7,7 @@ import { getUnlockInsights } from '@/lib/unlocks';
 import { Tabs, TabOption } from '@/components/ui/tabs';
 import { TagFilter } from '@/components/tag-filter';
 import { RecipeCard } from '@/components/recipe-card';
+import { ingredientMap } from '@/data';
 
 const tabOptions: TabOption[] = [
   { value: 'cook', label: 'Cook now' },
@@ -35,6 +36,8 @@ export const RecipesView = ({
   const setFilters = usePrepwiseStore((state) => state.setFilters);
   const resetFilters = usePrepwiseStore((state) => state.resetFilters);
   const userRecipes = usePrepwiseStore((state) => state.userRecipes);
+  const customIngredients = usePrepwiseStore((state) => state.customIngredients);
+  const conversionOverrides = usePrepwiseStore((state) => state.conversionOverrides);
 
   const [activeTab, setActiveTab] = useState(initialTab);
   const [sort, setSort] = useState('match');
@@ -45,8 +48,13 @@ export const RecipesView = ({
   );
 
   const unlocks = useMemo(
-    () => getUnlockInsights(recipePool, pantry, maxMissing),
-    [recipePool, pantry, maxMissing]
+    () =>
+      getUnlockInsights(recipePool, pantry, maxMissing, {
+        ingredientCatalog: ingredientMap,
+        customIngredients,
+        overrides: conversionOverrides,
+      }),
+    [recipePool, pantry, maxMissing, customIngredients, conversionOverrides]
   );
 
   const listsByTab = {

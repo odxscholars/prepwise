@@ -1,75 +1,89 @@
-import { MissingIngredient, PantryItem, RankedRecipe, Recipe } from "@/types";
+import { Ingredient, PantryItem, RankedRecipe, Recipe } from "@/types";
+import {
+  QuantitySummary,
+  buildIngredientLookup,
+  computePantryPresence,
+  computePantryTotals,
+  countAvailability,
+  evaluateRecipeAvailability,
+} from "@/lib/quantities";
+import { ConversionOverrides } from "@/lib/units";
 
-export const normalizeIngredientId = (id: string) => id.trim().toLowerCase();
-
-const pantryToSet = (pantry: PantryItem[]) => {
-  return pantry.reduce<Set<string>>((acc, item) => {
-    if (item.quantity <= 0) return acc;
-    acc.add(normalizeIngredientId(item.canonicalIngredientId));
-    return acc;
-  }, new Set<string>());
+export type RankingOptions = {
+  ingredientCatalog: Record<string, Ingredient>;
+  customIngredients: Ingredient[];
+  overrides?: ConversionOverrides;
 };
 
-export const getMissingIngredients = (
-  recipe: Recipe,
-  pantry: PantryItem[]
-): MissingIngredient[] => {
-  const owned = pantryToSet(pantry);
-  return recipe.ingredients
-    .filter((ingredient) => !ingredient.optional)
-    .map((ingredient) => {
-      const key = normalizeIngredientId(ingredient.ingredientId);
-      if (owned.has(key)) {
-        return null;
-      }
-      return {
-        ingredientId: ingredient.ingredientId,
-        requiredAmount: Number(ingredient.amount.toFixed(1)),
-        unit: ingredient.unit,
-      } satisfies MissingIngredient;
-    })
-    .filter((item): item is MissingIngredient => Boolean(item));
-};
-
-export const annotateRecipes = (
+const annotateRecipes = (
   recipes: Recipe[],
-  pantry: PantryItem[]
+  totals: Record<string, QuantitySummary>,
+  ingredientLookup: Record<string, Ingredient>,
+  overrides: ConversionOverrides | undefined,
+  maxMissing: number,
+  pantryPresence: Record<string, boolean>
 ): RankedRecipe[] =>
-  recipes.map((recipe) => ({
-    ...recipe,
-    missingIngredients: getMissingIngredients(recipe, pantry),
-  }));
+  recipes.map((recipe) => {
+    const availability = evaluateRecipeAvailability(
+      recipe,
+      totals,
+      ingredientLookup,
+      overrides,
+      pantryPresence
+    );
+    const counts = countAvailability(availability, maxMissing);
+    return {
+      ...recipe,
+      availability,
+      shortCount: counts.shortCount,
+      unknownCount: counts.unknownCount,
+    };
+  });
 
-export const rankRecipes = (
-  recipes: Recipe[],
-  pantry: PantryItem[]
-): RankedRecipe[] => {
-  const annotated = annotateRecipes(recipes, pantry);
-  return annotated.sort((a, b) => {
-    const missingDiff = a.missingIngredients.length - b.missingIngredients.length;
-    if (missingDiff !== 0) return missingDiff;
+const rankRecipes = (recipes: RankedRecipe[]) =>
+  [...recipes].sort((a, b) => {
+    const shortDiff = a.shortCount - b.shortCount;
+    if (shortDiff !== 0) return shortDiff;
+    const unknownDiff = a.unknownCount - b.unknownCount;
+    if (unknownDiff !== 0) return unknownDiff;
     const proteinDiff = b.macrosPerServing.protein - a.macrosPerServing.protein;
     if (proteinDiff !== 0) return proteinDiff;
     const timeDiff = a.estimatedTimeMin - b.estimatedTimeMin;
     if (timeDiff !== 0) return timeDiff;
     return a.title.localeCompare(b.title);
   });
-};
 
 export const splitRecipesByMissing = (
   recipes: Recipe[],
   pantry: PantryItem[],
-  maxMissing: number
+  maxMissing: number,
+  options: RankingOptions
 ) => {
-  const ranked = rankRecipes(recipes, pantry);
-  const cookNow = ranked.filter((recipe) => recipe.missingIngredients.length === 0);
+  const ingredientLookup = buildIngredientLookup(
+    options.ingredientCatalog,
+    options.customIngredients
+  );
+  const totals = computePantryTotals(pantry, ingredientLookup, options.overrides);
+  const pantryPresence = computePantryPresence(pantry);
+  const annotated = annotateRecipes(
+    recipes,
+    totals,
+    ingredientLookup,
+    options.overrides,
+    maxMissing,
+    pantryPresence
+  );
+  const ranked = rankRecipes(annotated);
+  const cookNow = ranked.filter(
+    (recipe) => recipe.shortCount === 0 && recipe.unknownCount === 0
+  );
   const unlockable = ranked.filter(
     (recipe) =>
-      recipe.missingIngredients.length > 0 &&
-      recipe.missingIngredients.length <= maxMissing
+      (recipe.shortCount > 0 || recipe.unknownCount > 0) &&
+      recipe.shortCount + recipe.unknownCount <= maxMissing
   );
   const later = ranked.filter(
-    (recipe) => recipe.missingIngredients.length > maxMissing
+    (recipe) => recipe.shortCount + recipe.unknownCount > maxMissing
   );
-  return { cookNow, unlockable, later };
+  return { cookNow, unlockable, later, totals, ingredientLookup };
 };

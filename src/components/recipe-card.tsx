@@ -25,7 +25,25 @@ export const RecipeCard = ({ recipe, showMissing = true }: RecipeCardProps) => {
       ),
     [customIngredients]
   );
-  const missing = recipe.missingIngredients;
+  const availability = recipe.availability ?? [];
+  const requiredShort = availability.filter(
+    (entry) => entry.required && entry.status === 'short'
+  );
+  const shortItems = availability.filter((entry) => entry.status === 'short');
+  const missingEntirely = shortItems.filter((entry) => !entry.hasInventory);
+  const partialShort = shortItems.filter((entry) => entry.hasInventory);
+  const unknownRequired = availability.filter(
+    (entry) => entry.required && entry.status === 'unknown'
+  );
+  const getIngredientName = (id: string) =>
+    ingredientMap[id]?.name ?? customMap[id]?.name ?? id;
+  const readinessLabel =
+    requiredShort.length === 0 && unknownRequired.length === 0
+      ? 'Have enough'
+      : requiredShort.length > 0
+      ? 'Have some, but short'
+      : 'Quantity unknown';
+  const missingIssueCount = missingEntirely.length + unknownRequired.length;
   const fallbackImage =
     'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80';
   const imageUrl =
@@ -65,16 +83,45 @@ export const RecipeCard = ({ recipe, showMissing = true }: RecipeCardProps) => {
         </div>
         <p className="text-sm text-slate-300">Ready in {recipe.estimatedTimeMin} min · Makes {recipe.servings} servings</p>
         <MacroPill macros={recipe.macrosPerServing} />
-        {showMissing && missing.length > 0 && (
-          <div className="rounded-xl border border-dashed border-amber-400 bg-amber-500/10 p-3 text-xs text-amber-200">
-            Missing {missing.length} ingredient{missing.length > 1 ? 's' : ''}: {missing
-              .map(
-                (item) =>
-                  ingredientMap[item.ingredientId]?.name ??
-                  customMap[item.ingredientId]?.name ??
-                  item.ingredientId
-              )
-              .join(', ')}
+        {showMissing && (
+          <div className="space-y-2 rounded-xl border border-dashed border-slate-700 bg-black/20 p-3 text-xs text-slate-200">
+            <p className="font-semibold text-white">{readinessLabel}</p>
+            {partialShort.length > 0 && (
+              <p className="text-amber-200">
+                Short:&nbsp;
+                {partialShort
+                  .map((item) => {
+                    const name = getIngredientName(item.ingredientId);
+                    if (item.shortBy) {
+                      return `${name} (${item.shortBy}${item.unit})`;
+                    }
+                    return name;
+                  })
+                  .join(', ')}
+              </p>
+            )}
+            {missingEntirely.length > 0 && (
+              <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-2">
+                <p className="text-rose-200">
+                  Not in pantry:&nbsp;
+                  {missingEntirely
+                    .map((item) => {
+                      const label = getIngredientName(item.ingredientId);
+                      return item.required ? label : `${label} (optional)`;
+                    })
+                    .join(', ')}
+                </p>
+              </div>
+            )}
+            {unknownRequired.length > 0 && (
+              <p className="text-rose-200">
+                Unknown:&nbsp;
+                {unknownRequired.map((item) => getIngredientName(item.ingredientId)).join(', ')}
+              </p>
+            )}
+            {requiredShort.length === 0 && unknownRequired.length === 0 && (
+              <p className="text-emerald-200">All required ingredients covered.</p>
+            )}
           </div>
         )}
       </div>
@@ -82,10 +129,16 @@ export const RecipeCard = ({ recipe, showMissing = true }: RecipeCardProps) => {
         <p
           className={cn(
             'text-xs font-medium uppercase tracking-wide',
-            missing.length === 0 ? 'text-emerald-300' : 'text-slate-400'
+            requiredShort.length === 0 && unknownRequired.length === 0
+              ? 'text-emerald-300'
+              : 'text-slate-400'
           )}
         >
-          {missing.length === 0 ? 'Cook now' : `${missing.length} missing`}
+          {requiredShort.length === 0 && unknownRequired.length === 0
+            ? 'Cook now'
+            : `${missingIssueCount} missing/unknown item${
+                missingIssueCount !== 1 ? 's' : ''
+              }`}
         </p>
         <button
           type="button"

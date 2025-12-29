@@ -2,11 +2,12 @@
 
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
-import { Ingredient, PantryItem, Recipe } from '@/types';
+import { Ingredient, PantryItem, Recipe, Unit } from '@/types';
 import {
   normalizePantryItem,
   resolveIngredientNameWithCustom,
 } from '@/store/pantry-utils';
+import { ConversionOverrides } from '@/lib/units';
 
 export type RecipeFilters = {
   minProtein: number;
@@ -20,6 +21,8 @@ type PrepwiseState = {
   filters: RecipeFilters;
   userRecipes: Recipe[];
   customIngredients: Ingredient[];
+  conversionOverrides: ConversionOverrides;
+  lowStockSeen: Record<string, string>;
 };
 
 type PrepwiseActions = {
@@ -41,6 +44,14 @@ type PrepwiseActions = {
   addUserRecipe: (recipe: Recipe) => void;
   removeUserRecipe: (recipeId: string) => void;
   addCustomIngredient: (ingredient: Ingredient) => void;
+  setConversionOverride: (
+    ingredientId: string,
+    unit: Unit,
+    toBase: number,
+    precision?: 'exact' | 'approximate',
+    note?: string
+  ) => void;
+  acknowledgeLowIngredients: (ingredientIds: string[]) => void;
 };
 
 const DEFAULT_FILTERS: RecipeFilters = {
@@ -55,6 +66,8 @@ const initialState: PrepwiseState = {
   filters: DEFAULT_FILTERS,
   userRecipes: [],
   customIngredients: [],
+  conversionOverrides: {},
+  lowStockSeen: {},
 };
 
 const storage =
@@ -136,6 +149,37 @@ export const usePrepwiseStore = create<PrepwiseState & PrepwiseActions>()(
           }
           return { customIngredients: [ingredient, ...state.customIngredients] };
         }),
+      setConversionOverride: (
+        ingredientId,
+        unit,
+        toBase,
+        precision = 'approximate',
+        note
+      ) =>
+        set((state) => ({
+          conversionOverrides: {
+            ...state.conversionOverrides,
+            [ingredientId]: {
+              ...(state.conversionOverrides[ingredientId] ?? {}),
+              [unit]: {
+                unit,
+                toBase,
+                precision,
+                note: note ?? 'User override',
+              },
+            },
+          },
+        })),
+      acknowledgeLowIngredients: (ingredientIds) =>
+        set((state) => {
+          if (!ingredientIds.length) return {};
+          const updates = { ...state.lowStockSeen };
+          const timestamp = new Date().toISOString();
+          ingredientIds.forEach((id) => {
+            updates[id] = timestamp;
+          });
+          return { lowStockSeen: updates };
+        }),
     }),
     {
       name: 'prepwise-store',
@@ -151,6 +195,8 @@ export const usePrepwiseStore = create<PrepwiseState & PrepwiseActions>()(
           ...persistedState,
         } as PrepwiseState;
         migrated.customIngredients = persistedState.customIngredients ?? [];
+        migrated.conversionOverrides = persistedState.conversionOverrides ?? {};
+        migrated.lowStockSeen = persistedState.lowStockSeen ?? {};
         if (version < 2) {
           migrated.pantry = (persistedState.pantry ?? []).map((item) =>
             normalizePantryItem(item as Partial<PantryItem>)
@@ -167,6 +213,8 @@ export const usePrepwiseStore = create<PrepwiseState & PrepwiseActions>()(
         maxMissing: state.maxMissing,
         userRecipes: state.userRecipes,
         customIngredients: state.customIngredients,
+        conversionOverrides: state.conversionOverrides,
+        lowStockSeen: state.lowStockSeen,
       }),
     }
   )

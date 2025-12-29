@@ -28,6 +28,10 @@ export const Dashboard = ({ curatedRecipes }: DashboardProps) => {
   const setMaxMissing = usePrepwiseStore((state) => state.setMaxMissing);
   const quickAdd = usePrepwiseStore((state) => state.quickAdd);
   const userRecipes = usePrepwiseStore((state) => state.userRecipes);
+  const customIngredients = usePrepwiseStore((state) => state.customIngredients);
+  const conversionOverrides = usePrepwiseStore(
+    (state) => state.conversionOverrides
+  );
 
   const recipePool = useMemo(
     () => [...userRecipes, ...curatedRecipes],
@@ -35,8 +39,13 @@ export const Dashboard = ({ curatedRecipes }: DashboardProps) => {
   );
 
   const unlocks = useMemo(
-    () => getUnlockInsights(recipePool, pantry, maxMissing),
-    [recipePool, pantry, maxMissing]
+    () =>
+      getUnlockInsights(recipePool, pantry, maxMissing, {
+        ingredientCatalog: ingredientMap,
+        customIngredients,
+        overrides: conversionOverrides,
+      }),
+    [recipePool, pantry, maxMissing, customIngredients, conversionOverrides]
   );
 
   const summaryValues: Record<string, number> = {

@@ -1,5 +1,5 @@
 import { PantryItem, RankedRecipe, Recipe } from "@/types";
-import { splitRecipesByMissing } from "@/lib/matching";
+import { RankingOptions, splitRecipesByMissing } from "@/lib/matching";
 
 export type IngredientUnlockSuggestion = {
   ingredientId: string;
@@ -9,7 +9,8 @@ export type IngredientUnlockSuggestion = {
 export const getUnlockInsights = (
   recipes: Recipe[],
   pantry: PantryItem[],
-  maxMissing: number
+  maxMissing: number,
+  options: RankingOptions
 ): {
   cookNow: RankedRecipe[];
   unlockable: RankedRecipe[];
@@ -19,7 +20,8 @@ export const getUnlockInsights = (
   const { cookNow, unlockable, later } = splitRecipesByMissing(
     recipes,
     pantry,
-    maxMissing
+    maxMissing,
+    options
   );
 
   const bestIngredientsToBuy = computeBestIngredients(unlockable).slice(0, 10);
@@ -31,9 +33,11 @@ const computeBestIngredients = (
   unlockable: RankedRecipe[]
 ): IngredientUnlockSuggestion[] => {
   const counter = unlockable.reduce<Record<string, number>>((acc, recipe) => {
-    recipe.missingIngredients.forEach((missing) => {
-      acc[missing.ingredientId] = (acc[missing.ingredientId] ?? 0) + 1;
-    });
+    recipe.availability
+      .filter((entry) => entry.required && entry.status !== "enough")
+      .forEach((entry) => {
+        acc[entry.ingredientId] = (acc[entry.ingredientId] ?? 0) + 1;
+      });
     return acc;
   }, {});
 

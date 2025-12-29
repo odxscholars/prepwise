@@ -1,31 +1,88 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { PantryItem, Recipe } from '@/types';
+import { Ingredient, IngredientAvailability, PantryItem, Recipe } from '@/types';
 import { usePrepwiseStore } from '@/store/usePrepwiseStore';
 import { scaleMacros } from '@/lib/macros';
-import { getMissingIngredients } from '@/lib/matching';
 import { MacroPill } from '@/components/macro-pill';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { ingredientMap } from '@/data';
+import {
+  buildIngredientLookup,
+  computePantryPresence,
+  computePantryTotals,
+  countAvailability,
+  evaluateRecipeAvailability,
+} from '@/lib/quantities';
 
 type RecipeDetailProps = {
   recipeId: string;
   curatedRecipes: Recipe[];
 };
 
-export const RecipeDetail = ({
-  recipeId,
-  curatedRecipes,
-}: RecipeDetailProps) => {
+const getIngredientName = (id: string, customMap: Record<string, Ingredient>) =>
+  ingredientMap[id]?.name ?? customMap[id]?.name ?? id;
+
+const renderStatusLabel = (entry?: IngredientAvailability) => {
+  if (!entry) {
+    return <span className="text-xs uppercase tracking-wide text-slate-400">Not tracked</span>;
+  }
+  if (entry.status === 'enough') {
+    return (
+      <span className="text-xs uppercase tracking-wide text-emerald-300">
+        Have enough
+      </span>
+    );
+  }
+  if (entry.status === 'short') {
+    return (
+      <span className="text-xs uppercase tracking-wide text-amber-300">
+        {entry.hasInventory ? 'Short' : 'Missing entirely'}
+        {entry.shortBy ? ` (~${entry.shortBy}${entry.unit})` : ''}
+      </span>
+    );
+  }
+  return (
+    <span className="text-xs uppercase tracking-wide text-rose-300">
+      Quantity unknown
+    </span>
+  );
+};
+
+export const RecipeDetail = ({ recipeId, curatedRecipes }: RecipeDetailProps) => {
   const pantry = usePrepwiseStore((state) => state.pantry);
   const userRecipes = usePrepwiseStore((state) => state.userRecipes);
   const removeUserRecipe = usePrepwiseStore((state) => state.removeUserRecipe);
   const customIngredients = usePrepwiseStore((state) => state.customIngredients);
+  const conversionOverrides = usePrepwiseStore(
+    (state) => state.conversionOverrides
+  );
+  const maxMissing = usePrepwiseStore((state) => state.maxMissing);
   const router = useRouter();
   const [servings, setServings] = useState<number | null>(null);
+
+  const ingredientLookup = useMemo(
+    () => buildIngredientLookup(ingredientMap, customIngredients),
+    [customIngredients]
+  );
+  const pantryTotals = useMemo(
+    () => computePantryTotals(pantry, ingredientLookup, conversionOverrides),
+    [pantry, ingredientLookup, conversionOverrides]
+  );
+  const pantryPresence = useMemo(
+    () => computePantryPresence(pantry),
+    [pantry]
+  );
+  const pantryByCanonical = useMemo(() => {
+    return pantry.reduce<Record<string, PantryItem[]>>((acc, item) => {
+      const key = item.canonicalIngredientId;
+      acc[key] = acc[key] ?? [];
+      acc[key].push(item);
+      return acc;
+    }, {});
+  }, [pantry]);
 
   const recipe = useMemo(() => {
     const combined = [...userRecipes, ...curatedRecipes];
@@ -43,26 +100,39 @@ export const RecipeDetail = ({
     }));
   }, [recipe, factor]);
 
-  const missing = useMemo(() => {
-    if (!recipe) return [];
-    const scaledRecipe: Recipe = {
+  const scaledRecipe = useMemo(() => {
+    if (!recipe) return null;
+    return {
       ...recipe,
       servings: effectiveServings,
       ingredients: scaledIngredients,
     };
-    return getMissingIngredients(scaledRecipe, pantry);
-  }, [recipe, scaledIngredients, pantry, effectiveServings]);
+  }, [recipe, effectiveServings, scaledIngredients]);
 
-  const pantryByCanonical = useMemo(() => {
-    return pantry.reduce<Record<string, PantryItem[]>>((acc, item) => {
-      const key = item.canonicalIngredientId;
-      acc[key] = acc[key] ?? [];
-      acc[key].push(item);
-      return acc;
-    }, {});
-  }, [pantry]);
+  const availability: IngredientAvailability[] = useMemo(() => {
+    if (!scaledRecipe) return [];
+    return evaluateRecipeAvailability(
+      scaledRecipe,
+      pantryTotals,
+      ingredientLookup,
+      conversionOverrides,
+      pantryPresence
+    );
+  }, [scaledRecipe, pantryTotals, ingredientLookup, conversionOverrides, pantryPresence]);
 
-  const customMap = useMemo(
+  const availabilityCounts = useMemo(
+    () => countAvailability(availability, maxMissing),
+    [availability, maxMissing]
+  );
+  const missingEntirely = availability.filter(
+    (entry) => entry.status === 'short' && !entry.hasInventory
+  );
+  const missingRequiredCount = missingEntirely.filter((entry) => entry.required).length;
+  const unknownRequired = availability.filter(
+    (entry) => entry.required && entry.status === 'unknown'
+  );
+
+  const customMap = useMemo<Record<string, Ingredient>>(
     () =>
       Object.fromEntries(
         customIngredients.map((ingredient) => [ingredient.id, ingredient])
@@ -70,7 +140,7 @@ export const RecipeDetail = ({
     [customIngredients]
   );
 
-  if (!recipe) {
+  if (!recipe || !scaledRecipe) {
     return (
       <div className="rounded-2xl border border-slate-800 bg-[var(--surface)]/80 p-6 text-sm text-slate-300">
         Recipe not found. Return to the{' '}
@@ -91,15 +161,17 @@ export const RecipeDetail = ({
   return (
     <div className="space-y-6">
       <div className="relative h-64 w-full overflow-hidden rounded-3xl border border-slate-900/50 shadow-2xl shadow-black/40">
-        <Image src={heroImage} alt={recipe.title} fill className="object-cover" sizes="(max-width: 768px) 100vw, 960px" />
+        <Image
+          src={heroImage}
+          alt={recipe.title}
+          fill
+          className="object-cover"
+          sizes="(max-width: 768px) 100vw, 960px"
+        />
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
         <div className="absolute bottom-4 left-4">
           <span className="text-xs uppercase tracking-wide text-amber-200">
-            {recipe.source === 'ai'
-              ? 'AI generated'
-              : recipe.source === 'user'
-              ? 'Your recipe'
-              : 'Curated favorite'}
+            {recipe.source === 'user' ? 'Your recipe' : 'Curated favorite'}
           </span>
           <h1 className="text-3xl font-bold text-white">{recipe.title}</h1>
         </div>
@@ -108,6 +180,11 @@ export const RecipeDetail = ({
         <div>
           <p className="text-sm text-slate-300">
             Ready in {recipe.estimatedTimeMin} min · {recipe.tags.join(', ')}
+          </p>
+          <p className="text-xs uppercase tracking-wide text-slate-400">
+            {availabilityCounts.shortCount === 0 && availabilityCounts.unknownCount === 0
+              ? 'Cookable now'
+              : `${availabilityCounts.shortCount} short · ${availabilityCounts.unknownCount} unknown`}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-3 text-sm text-slate-300">
@@ -151,7 +228,8 @@ export const RecipeDetail = ({
             Total for {effectiveServings} servings
           </p>
           <p className="text-sm font-semibold text-white">
-            {Math.round(totalMacros.calories)} cal · P {Math.round(totalMacros.protein)}g · C {Math.round(totalMacros.carbs)}g · F {Math.round(totalMacros.fat)}g
+            {Math.round(totalMacros.calories)} cal · P {Math.round(totalMacros.protein)}g · C{' '}
+            {Math.round(totalMacros.carbs)}g · F {Math.round(totalMacros.fat)}g
           </p>
         </div>
         <div className="rounded-2xl border border-slate-800 bg-[var(--surface)]/80 p-5 shadow-lg shadow-black/30">
@@ -169,69 +247,76 @@ export const RecipeDetail = ({
       <div className="rounded-2xl border border-slate-800 bg-[var(--surface)]/80 p-5 shadow-lg shadow-black/30">
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-semibold text-white">Ingredients</h2>
-          {missing.length > 0 ? (
-            <span className="text-xs font-semibold uppercase tracking-wide text-amber-300">
-              {missing.length} missing
-            </span>
-          ) : (
+          {missingEntirely.length === 0 && unknownRequired.length === 0 ? (
             <span className="text-xs font-semibold uppercase tracking-wide text-emerald-300">
               All stocked
+            </span>
+          ) : (
+            <span className="text-xs font-semibold uppercase tracking-wide text-amber-300">
+              {missingEntirely.length} missing
+              {missingRequiredCount > 0
+                ? ` (${missingRequiredCount} required)`
+                : ' (optional)'} · {unknownRequired.length} unknown
             </span>
           )}
         </div>
         <ul className="mt-4 space-y-2">
-          {scaledIngredients.map((ingredient) => {
-            const missingEntry = missing.find(
-              (item) => item.ingredientId === ingredient.ingredientId
+          {scaledRecipe.ingredients.map((ingredientLine) => {
+            const availabilityEntry = availability.find(
+              (entry) => entry.ingredientId === ingredientLine.ingredientId
             );
-            const matches = pantryByCanonical[ingredient.ingredientId] ?? [];
-            const hasMatch = matches.length > 0;
-            const label = `${ingredient.amount}${ingredient.unit} · ${
-              ingredientMap[ingredient.ingredientId]?.name ??
-              customMap[ingredient.ingredientId]?.name ??
-              ingredient.ingredientId
-            }`;
+            const label = `${ingredientLine.amount}${ingredientLine.unit} · ${getIngredientName(
+              ingredientLine.ingredientId,
+              customMap
+            )}`;
+            const hasTrackedEntry =
+              (pantryByCanonical[ingredientLine.ingredientId] ?? []).length > 0;
+
             return (
               <li
-                key={`${ingredient.ingredientId}-${ingredient.amount}`}
-                className={`flex flex-col gap-2 rounded-xl border px-3 py-2 text-sm ${
-                  hasMatch
+                key={`${ingredientLine.ingredientId}-${ingredientLine.unit}`}
+                className={`flex items-center justify-between rounded-xl border px-4 py-3 text-sm ${
+                  availabilityEntry?.status === 'enough'
                     ? 'border-emerald-400/40 bg-emerald-500/10 text-emerald-100'
-                    : missingEntry
-                    ? 'border-amber-400 bg-amber-500/10 text-amber-200'
-                    : 'border-slate-700 bg-[var(--surface-muted)]/60 text-slate-100'
+                    : availabilityEntry?.status === 'short'
+                    ? 'border-amber-400/40 bg-amber-500/5 text-amber-100'
+                    : 'border-slate-800 bg-black/20 text-slate-200'
                 }`}
               >
-                <div className="flex items-center gap-3">
-                  <input type="checkbox" className="h-4 w-4 accent-amber-400" checked={hasMatch && !missingEntry} readOnly />
-                  <div className="flex flex-col">
-                    <span className="font-medium">{label}</span>
-                    {ingredient.optional && (
-                      <span className="text-xs uppercase tracking-wide text-slate-300">
-                        optional
-                      </span>
-                    )}
-                  </div>
-                </div>
-                <div className="flex items-center justify-between text-xs">
-                  {hasMatch ? (
-                    <span className="text-emerald-200">
-                      ✅ You have: {matches[0].displayName}
-                      {matches.length > 1 && ` +${matches.length - 1} more`}
-                    </span>
-                  ) : (
-                    <span className="text-amber-200">Missing</span>
-                  )}
-                  {missingEntry && (
-                    <span className="text-amber-200">
-                      Need {missingEntry.requiredAmount} {missingEntry.unit}
-                    </span>
-                  )}
-                </div>
+                <span>{label}</span>
+                {availabilityEntry
+                  ? renderStatusLabel(availabilityEntry)
+                  : hasTrackedEntry
+                  ? renderStatusLabel({
+                      ingredientId: ingredientLine.ingredientId,
+                      requiredAmount: ingredientLine.amount,
+                      unit: ingredientLine.unit,
+                      status: 'unknown',
+                      required: !ingredientLine.optional,
+                      hasInventory: true,
+                    } as IngredientAvailability)
+                  : renderStatusLabel()}
               </li>
             );
           })}
         </ul>
+            {missingEntirely.length > 0 && (
+              <div className="mt-4 rounded-2xl border border-rose-500/30 bg-rose-500/10 p-4 text-sm text-rose-100">
+                <p className="text-xs uppercase tracking-wide text-rose-200">
+                  Not in pantry
+                </p>
+                <ul className="mt-2 space-y-1">
+                  {missingEntirely.map((entry) => (
+                    <li key={entry.ingredientId}>
+                      {getIngredientName(entry.ingredientId, customMap)} · needs{' '}
+                      {entry.requiredAmount}
+                      {entry.unit}
+                      {!entry.required ? ' (optional)' : ''}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
       </div>
     </div>
   );
